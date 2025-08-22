@@ -1,0 +1,3959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate MySQL Guide: DDL, DML, Subqueries, Joins, Functions & More</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="icon" href="https://cdn3d.iconscout.com/3d/free/thumb/free-mysql-9294870-7578013.png?f=webp">
+    <style>
+        /* Combined CSS from both documents */
+        body {
+            padding-top: 70px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+            border-left: 4px solid #0d6efd;
+            overflow-x: auto;
+        }
+        .quiz-question {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .quiz-option {
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #dee2e6;
+            background-color: white;
+        }
+        .quiz-option:hover {
+            background-color: #f1f3f5;
+            transform: translateX(5px);
+        }
+        .correct-answer {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        .section {
+            margin-bottom: 50px;
+            padding-top: 20px;
+        }
+        .nav-link.active {
+            font-weight: bold;
+            color: #0d6efd !important;
+            background-color: rgba(13, 110, 253, 0.1);
+            border-radius: 5px;
+        }
+        .card-header {
+            font-weight: 600;
+        }
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        .best-practice {
+            background-color: #d1e7dd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #198754;
+            margin: 15px 0;
+        }
+        .interview-question {
+            background-color: #e7f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #4dabf7;
+        }
+        .advanced-topic {
+            background-color: #f3f0ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #845ef7;
+        }
+        .comparison-table {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background-color: #e9ecef;
+        }
+        .function-category {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .join-diagram {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            border-radius: 0 0 20px 20px;
+        }
+        .topic-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            height: 100%;
+        }
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .topic-card .card-body {
+            padding: 2rem;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: 2rem;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 2px;
+        }
+        .answer-block {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .hover-glow:hover {
+            color: #fff !important;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+            transform: translateX(5px);
+            text-decoration: none;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+         #scrollToTopBtn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        background: linear-gradient(135deg, #fad0c4 0%, #ff9a9e 100%);
+    }
+    
+    #scrollToTopBtn:active {
+        transform: translateY(1px);
+    }
+        
+    </style>
+</head>
+<body>
+    <!-- Vibrant Bootstrap-Only Navbar with Hover-like Effects -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-warning" href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-database me-2" viewBox="0 0 16 16">
+                    <path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m-.55 8.502L7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0M8.5 12a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
+                </svg>
+                Ultimate MySQL Guide
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-semibold">
+                    <li class="nav-item">
+                        <a class="nav-link text-info bg-dark rounded-pill px-3 py-1 link-light" href="#ddl">DDL</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-success bg-dark rounded-pill px-3 py-1 link-light" href="#dml">DML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white bg-dark rounded-pill px-3 py-1 link-light" href="#functions">Functions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-primary bg-dark rounded-pill px-3 py-1 link-light" href="#subqueries">Subqueries</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-warning bg-dark rounded-pill px-3 py-1 link-light" href="#joins">Joins</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger bg-dark rounded-pill px-3 py-1 link-light" href="#triggers">Triggers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light bg-dark rounded-pill px-3 py-1 link-warning" href="#interview">Interview Q&A</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-secondary bg-dark rounded-pill px-3 py-1 link-light" href="#quiz">Quiz</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Master MySQL for Interviews & Beyond</h1>
+            <p class="lead mb-4">Comprehensive guide covering DDL, DML, Subqueries, Joins, Functions, Triggers with 20+ interview questions</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#interview" class="btn btn-light btn-lg px-4">Interview Prep</a>
+                <a href="#quiz" class="btn btn-outline-light btn-lg px-4">Test Knowledge</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <!-- Introduction Section -->
+        <section id="introduction" class="section">
+            <h1 class="mb-4">MySQL Comprehensive Guide</h1>
+            <p class="lead">Master MySQL functions, joins, triggers, and more with this complete reference guide and interview preparation resource.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#0d6efd" class="bi bi-calculator" viewBox="0 0 16 16">
+                                <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h8zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H4z"/>
+                                <path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-2zm0 4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-4z"/>
+                            </svg>
+                            <h5 class="mt-3">Functions</h5>
+                            <p>Built-in and user-defined functions for data manipulation</p>
+                            <a href="#functions" class="btn btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#0d6efd" class="bi bi-arrow-left-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M1 11.5a.5.5 0 0 0 .5.5h11.793l-3.147 3.146a.5.5 0 0 0 .708.708l4-4a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 11H1.5a.5.5 0 0 0-.5.5zm14-7a.5.5 0 0 1-.5.5H2.707l3.147 3.146a.5.5 0 1 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 4H14.5a.5.5 0 0 1 .5.5z"/>
+                            </svg>
+                            <h5 class="mt-3">Joins</h5>
+                            <p>Combine data from multiple tables with different join types</p>
+                            <a href="#joins" class="btn btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#0d6efd" class="bi bi-lightning" viewBox="0 0 16 16">
+                                <path d="M5.52.359A.5.5 0 0 1 6 0h4a.5.5 0 0 1 .474.658L8.694 6H12.5a.5.5 0 0 1 .395.807l-7 9a.5.5 0 0 1-.873-.454L6.823 9.5H3.5a.5.5 0 0 1-.48-.641l2.5-8.5zM6.374 1 4.168 8.5H7.5a.5.5 0 0 1 .478.647L6.78 13.04 11.478 7H8a.5.5 0 0 1-.474-.658L9.306 1H6.374z"/>
+                            </svg>
+                            <h5 class="mt-3">Triggers</h5>
+                            <p>Automate database operations with event-driven triggers</p>
+                            <a href="#triggers" class="btn btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+<!-- Function Categories -->
+         <section id="functions" >
+            <h2 class="border-bottom pb-2 mb-4">Functions</h2>
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h2>Built-in Function Categories</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h5>String Functions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Manipulate and analyze text data</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">CONCAT()</li>
+                                        <li class="list-group-item">SUBSTRING()</li>
+                                        <li class="list-group-item">TRIM()</li>
+                                        <li class="list-group-item">REPLACE()</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h5>Numeric Functions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Perform mathematical operations</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">ROUND()</li>
+                                        <li class="list-group-item">ABS()</li>
+                                        <li class="list-group-item">POWER()</li>
+                                        <li class="list-group-item">MOD()</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h5>Date Functions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Work with dates and times</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">NOW()</li>
+                                        <li class="list-group-item">DATEDIFF()</li>
+                                        <li class="list-group-item">DATE_FORMAT()</li>
+                                        <li class="list-group-item">TIMESTAMPDIFF()</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h5>Aggregate Functions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Calculate values across rows</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">COUNT()</li>
+                                        <li class="list-group-item">SUM()</li>
+                                        <li class="list-group-item">AVG()</li>
+                                        <li class="list-group-item">MAX()/MIN()</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- String Functions -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h2>String Functions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Common String Operations</h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Function</th>
+                                            <th>Description</th>
+                                            <th>Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>CONCAT()</td>
+                                            <td>Combine strings</td>
+                                            <td>CONCAT('Hello', ' ', 'World') → 'Hello World'</td>
+                                        </tr>
+                                        <tr>
+                                            <td>SUBSTRING()</td>
+                                            <td>Extract part of string</td>
+                                            <td>SUBSTRING('MySQL', 2, 3) → 'ySQ'</td>
+                                        </tr>
+                                        <tr>
+                                            <td>TRIM()</td>
+                                            <td>Remove whitespace</td>
+                                            <td>TRIM('  text  ') → 'text'</td>
+                                        </tr>
+                                        <tr>
+                                            <td>REPLACE()</td>
+                                            <td>Replace occurrences</td>
+                                            <td>REPLACE('foo bar', 'foo', 'new') → 'new bar'</td>
+                                        </tr>
+                                        <tr>
+                                            <td>LENGTH()</td>
+                                            <td>String length</td>
+                                            <td>LENGTH('text') → 4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>UPPER()/LOWER()</td>
+                                            <td>Case conversion</td>
+                                            <td>UPPER('Text') → 'TEXT'</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Practical Examples</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded mb-3">
+                                <pre>-- Format customer names
+SELECT 
+    CONCAT(UPPER(SUBSTRING(first_name, 1, 1)), 
+    LOWER(SUBSTRING(first_name, 2))) AS formatted_name,
+    LENGTH(email) AS email_length
+FROM customers;
+
+-- Clean and standardize addresses
+SELECT 
+    TRIM(address) AS clean_address,
+    REPLACE(phone, '-', '') AS digits_only
+FROM customer_details;
+
+-- Extract domain from emails
+SELECT 
+    email,
+    SUBSTRING(email, LOCATE('@', email) + 1) AS domain
+FROM users;</pre>
+                            </div>
+                            <div class="alert alert-info">
+                                <strong>Tip:</strong> String functions can be nested (output of one becomes input to another).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Numeric Functions -->
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h2>Numeric Functions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Essential Math Functions</h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Function</th>
+                                            <th>Description</th>
+                                            <th>Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>ROUND()</td>
+                                            <td>Round to decimal places</td>
+                                            <td>ROUND(3.1415, 2) → 3.14</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CEIL()/FLOOR()</td>
+                                            <td>Round up/down to integer</td>
+                                            <td>CEIL(3.2) → 4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ABS()</td>
+                                            <td>Absolute value</td>
+                                            <td>ABS(-5) → 5</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MOD()</td>
+                                            <td>Division remainder</td>
+                                            <td>MOD(10, 3) → 1</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POWER()</td>
+                                            <td>Exponentiation</td>
+                                            <td>POWER(2, 3) → 8</td>
+                                        </tr>
+                                        <tr>
+                                            <td>RAND()</td>
+                                            <td>Random number 0-1</td>
+                                            <td>RAND() → 0.1234...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Business Applications</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded mb-3">
+                                <pre>-- Calculate product discounts
+SELECT 
+    product_name,
+    price,
+    ROUND(price * 0.85, 2) AS discounted_price,
+    CEIL(price) AS price_rounded_up
+FROM products;
+
+-- Generate random samples
+SELECT customer_name 
+FROM customers
+ORDER BY RAND()
+LIMIT 5;
+
+-- Calculate payment schedules
+SELECT 
+    loan_amount,
+    interest_rate,
+    ROUND(loan_amount * POWER(1 + interest_rate/100, 5), 2) AS future_value
+FROM loans;</pre>
+                            </div>
+                            <div class="alert alert-warning">
+                                <strong>Note:</strong> For financial calculations, consider using DECIMAL type to avoid floating-point precision issues.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Date Functions -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h2>Date and Time Functions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Key Date Functions</h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Function</th>
+                                            <th>Description</th>
+                                            <th>Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>NOW()</td>
+                                            <td>Current datetime</td>
+                                            <td>NOW() → '2023-07-30 14:30:00'</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CURDATE()</td>
+                                            <td>Current date</td>
+                                            <td>CURDATE() → '2023-07-30'</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DATEDIFF()</td>
+                                            <td>Days between dates</td>
+                                            <td>DATEDIFF('2023-07-30', '2023-07-01') → 29</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DATE_ADD()</td>
+                                            <td>Add interval to date</td>
+                                            <td>DATE_ADD(NOW(), INTERVAL 7 DAY)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DATE_FORMAT()</td>
+                                            <td>Format date as string</td>
+                                            <td>DATE_FORMAT(NOW(), '%W, %M %e %Y') → 'Sunday, July 30 2023'</td>
+                                        </tr>
+                                        <tr>
+                                            <td>YEAR()/MONTH()/DAY()</td>
+                                            <td>Extract date parts</td>
+                                            <td>MONTH('2023-07-30') → 7</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Real-world Examples</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded mb-3">
+                                <pre>-- Calculate age from birth date
+SELECT 
+    name,
+    birth_date,
+    TIMESTAMPDIFF(YEAR, birth_date, CURDATE()) AS age
+FROM persons;
+
+-- Format order dates for reporting
+SELECT 
+    order_id,
+    DATE_FORMAT(order_date, '%M %D, %Y') AS formatted_date,
+    CONCAT(DATEDIFF(CURDATE(), order_date), ' days ago') AS days_ago
+FROM orders;
+
+-- Find upcoming renewals
+SELECT subscription_id, user_id
+FROM subscriptions
+WHERE expiration_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY);</pre>
+                            </div>
+                            <div class="alert alert-success">
+                                <strong>Format Specifiers:</strong> %Y (4-digit year), %y (2-digit), %m (month 01-12), %d (day 01-31), %H (hour 00-23), %i (minutes), %s (seconds)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aggregate Functions -->
+            <div class="card mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h2>Aggregate Functions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Grouping Data</h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Function</th>
+                                            <th>Description</th>
+                                            <th>Null Handling</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>COUNT()</td>
+                                            <td>Number of rows</td>
+                                            <td>COUNT(*) counts all rows, COUNT(col) ignores NULLs</td>
+                                        </tr>
+                                        <tr>
+                                            <td>SUM()</td>
+                                            <td>Total of values</td>
+                                            <td>Ignores NULLs</td>
+                                        </tr>
+                                        <tr>
+                                            <td>AVG()</td>
+                                            <td>Average of values</td>
+                                            <td>Ignores NULLs</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MAX()/MIN()</td>
+                                            <td>Largest/smallest value</td>
+                                            <td>Ignores NULLs</td>
+                                        </tr>
+                                        <tr>
+                                            <td>GROUP_CONCAT()</td>
+                                            <td>Concatenate grouped values</td>
+                                            <td>Ignores NULLs</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Analytical Queries</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded mb-3">
+                                <pre>-- Basic sales analysis
+SELECT 
+    product_id,
+    COUNT(*) AS orders_count,
+    SUM(quantity) AS total_units,
+    AVG(unit_price) AS avg_price,
+    MAX(unit_price) AS max_price
+FROM order_items
+GROUP BY product_id;
+
+-- Customer spending summary
+SELECT 
+    customer_id,
+    COUNT(DISTINCT order_id) AS orders_count,
+    SUM(total_amount) AS total_spent,
+    ROUND(SUM(total_amount) / COUNT(DISTINCT order_id), 2) AS avg_order_value
+FROM orders
+GROUP BY customer_id
+HAVING total_spent > 1000;
+
+-- Concatenate related values
+SELECT 
+    department_id,
+    GROUP_CONCAT(employee_name SEPARATOR ', ') AS employees
+FROM employees
+GROUP BY department_id;</pre>
+                            </div>
+                            <div class="alert alert-danger">
+                                <strong>Remember:</strong> Use HAVING to filter groups (after aggregation), WHERE filters rows (before aggregation).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User-Defined Functions -->
+            <div class="card mb-5">
+                <div class="card-header bg-dark text-white">
+                    <h2>Creating Custom Functions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Function Basics</h3>
+                            <p>User-defined functions extend MySQL's capabilities for your specific needs.</p>
+                            <div class="code-block bg-dark text-white p-3 rounded">
+                                <pre>DELIMITER //
+CREATE FUNCTION CalculateDiscount(price DECIMAL(10,2), 
+                                discount DECIMAL(5,2))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE discounted_price DECIMAL(10,2);
+    SET discounted_price = price * (1 - discount/100);
+    RETURN ROUND(discounted_price, 2);
+END//
+DELIMITER ;</pre>
+                            </div>
+                            <div class="mt-3">
+                                <h5>Key Components:</h5>
+                                <ul>
+                                    <li><strong>DELIMITER</strong>: Temporarily changes statement terminator</li>
+                                    <li><strong>CREATE FUNCTION</strong>: Defines name and parameters</li>
+                                    <li><strong>RETURNS</strong>: Specifies return data type</li>
+                                    <li><strong>DETERMINISTIC</strong>: Same inputs → same outputs</li>
+                                    <li><strong>BEGIN...END</strong>: Contains the function logic</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Advanced Examples</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded mb-3">
+                                <pre>-- Age calculation function
+DELIMITER //
+CREATE FUNCTION GetAge(birth_date DATE)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    RETURN TIMESTAMPDIFF(YEAR, birth_date, CURDATE());
+END//
+DELIMITER ;
+
+-- Inventory status function
+DELIMITER //
+CREATE FUNCTION InventoryStatus(quantity INT)
+RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+    IF quantity <= 0 THEN RETURN 'Out of Stock';
+    ELSEIF quantity < 10 THEN RETURN 'Low Stock';
+    ELSE RETURN 'In Stock';
+    END IF;
+END//
+DELIMITER ;
+
+-- Using the functions
+SELECT 
+    product_name,
+    GetAge(release_date) AS years_since_release,
+    InventoryStatus(stock_quantity) AS status
+FROM products;</pre>
+                            </div>
+                            <div class="alert alert-warning">
+                                <strong>Limitations:</strong> UDFs can't return result sets or modify database state (unlike stored procedures).
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3>Managing Functions</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-secondary text-white">
+                                        <h5>Viewing Functions</h5>
+                                    </div>
+                                    <div class="card-body bg-dark text-white">
+                                        <pre class="mb-0">-- List all functions
+SHOW FUNCTION STATUS;
+
+-- View function definition
+SHOW CREATE FUNCTION GetAge;
+
+-- Query information_schema
+SELECT * FROM information_schema.routines
+WHERE routine_type = 'FUNCTION';</pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-secondary text-white">
+                                        <h5>Modifying/Dropping</h5>
+                                    </div>
+                                    <div class="card-body bg-dark text-white">
+                                        <pre class="mb-0">-- Drop a function
+DROP FUNCTION IF EXISTS CalculateDiscount;
+
+-- MySQL doesn't have ALTER FUNCTION
+-- You must DROP and CREATE again</pre>
+                                        <div class="alert alert-info mt-2 mb-0">
+                                            <strong>Tip:</strong> Store your function definitions in version control for easy recreation.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Function Exercises -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2>Practice Exercises</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h4>Exercise 1: String Formatting</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Write a query to display customer names in "Last, First" format and their email domains.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution9">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution9">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>SELECT 
+    CONCAT(last_name, ', ', first_name) AS full_name,
+    SUBSTRING(email, LOCATE('@', email) + 1) AS domain
+FROM customers;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h4>Exercise 2: Date Calculation</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create a query showing orders with their age in days and formatted as "X weeks Y days".</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution10">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution10">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>SELECT 
+    order_id,
+    CONCAT(
+        FLOOR(DATEDIFF(NOW(), order_date) / 7), ' weeks ',
+        MOD(DATEDIFF(NOW(), order_date), 7), ' days'
+    ) AS age
+FROM orders;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h4>Exercise 3: Custom Function</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create a function that calculates compound interest (A = P(1 + r/n)^(nt)).</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution11">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution11">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>DELIMITER //
+CREATE FUNCTION CompoundInterest(
+    principal DECIMAL(10,2),
+    rate DECIMAL(5,2),
+    years INT,
+    compounds_per_year INT
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    RETURN ROUND(
+        principal * POWER(
+            1 + (rate/100)/compounds_per_year, 
+            compounds_per_year * years
+        ), 
+        2
+    );
+END//
+DELIMITER ;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h4>Exercise 4: Advanced Aggregation</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Write a query to show product categories with their total sales and percentage of overall sales.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution12">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution12">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>SELECT 
+    p.category,
+    SUM(oi.quantity * oi.unit_price) AS category_sales,
+    ROUND(
+        100 * SUM(oi.quantity * oi.unit_price) / 
+        (SELECT SUM(quantity * unit_price) FROM order_items),
+        2
+    ) AS sales_percentage
+FROM products p
+JOIN order_items oi ON p.product_id = oi.product_id
+GROUP BY p.category
+ORDER BY category_sales DESC;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+       <!-- DML Section -->
+        <section id="dml" class="py-5">
+            <h2 class="border-bottom pb-2 mb-4">Data Manipulation Language (DML)</h2>
+            
+            <div class="row g-4">
+                <!-- INSERT -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h3><i class="bi bi-plus-circle me-2"></i> INSERT Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Adds new records to a table.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Basic insert
+INSERT INTO employees (first_name, last_name, email, salary)
+VALUES ('John', 'Doe', 'john.doe@email.com', 75000);
+
+-- Multiple rows
+INSERT INTO employees (first_name, last_name, email, salary)
+VALUES 
+    ('Jane', 'Smith', 'jane.smith@email.com', 85000),
+    ('Robert', 'Johnson', 'robert.j@email.com', 92000);</pre>
+                            </div>
+                            <div class="alert alert-info mt-3">
+                                <strong>Tip:</strong> You can also insert data from another table using SELECT.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- UPDATE -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-success">
+                        <div class="card-header bg-success text-white">
+                            <h3><i class="bi bi-arrow-up-circle me-2"></i> UPDATE Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Modifies existing records in a table.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Basic update
+UPDATE employees 
+SET salary = salary * 1.05 
+WHERE dept_id = 10;
+
+-- Update with join
+UPDATE employees e
+JOIN departments d ON e.dept_id = d.dept_id
+SET e.salary = e.salary * 1.10
+WHERE d.location = 'New York';</pre>
+                            </div>
+                            <div class="alert alert-warning mt-3">
+                                <strong>Caution:</strong> Always use WHERE clause to avoid updating all rows.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DELETE -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-danger">
+                        <div class="card-header bg-danger text-white">
+                            <h3><i class="bi bi-dash-circle me-2"></i> DELETE Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Removes records from a table.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Delete specific records
+DELETE FROM employees 
+WHERE hire_date < '2020-01-01';
+
+-- Delete with join
+DELETE e FROM employees e
+JOIN departments d ON e.dept_id = d.dept_id
+WHERE d.dept_name = 'Temp';</pre>
+                            </div>
+                            <div class="alert alert-danger mt-3">
+                                <strong>Warning:</strong> DELETE operations are permanent. Use with caution.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SELECT -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-info">
+                        <div class="card-header bg-info text-white">
+                            <h3><i class="bi bi-search me-2"></i> SELECT Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Retrieves data from one or more tables.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Basic select
+SELECT * FROM employees;
+
+-- Filtering and sorting
+SELECT first_name, last_name, salary
+FROM employees
+WHERE salary > 50000
+ORDER BY last_name;
+
+-- Aggregation
+SELECT dept_id, AVG(salary) as avg_salary
+FROM employees
+GROUP BY dept_id;</pre>
+                            </div>
+                            <div class="alert alert-success mt-3">
+                                <strong>Pro Tip:</strong> Always specify columns instead of using SELECT * in production.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DDL Section -->
+        <section id="ddl" class="py-5">
+            <h2 class="border-bottom pb-2 mb-4">Data Definition Language (DDL)</h2>
+            
+            <div class="row g-4">
+                <!-- CREATE -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h3><i class="bi bi-table me-2"></i> CREATE Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Creates databases, tables, indexes, and other objects.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">CREATE TABLE employees (
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    hire_date DATE DEFAULT (CURRENT_DATE),
+    salary DECIMAL(10,2) CHECK (salary > 0),
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)
+);</pre>
+                            </div>
+                            <div class="alert alert-info mt-3">
+                                <strong>Note:</strong> PRIMARY KEY ensures each row is unique.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ALTER -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-warning">
+                        <div class="card-header bg-warning text-dark">
+                            <h3><i class="bi bi-pencil-square me-2"></i> ALTER Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Modifies the structure of database objects.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Add new column
+ALTER TABLE employees ADD COLUMN phone VARCHAR(15);
+
+-- Modify column
+ALTER TABLE employees MODIFY COLUMN salary DECIMAL(12,2);
+
+-- Add constraint
+ALTER TABLE employees ADD CONSTRAINT chk_salary CHECK (salary < 1000000);</pre>
+                            </div>
+                            <div class="alert alert-warning mt-3">
+                                <strong>Note:</strong> Some ALTER operations may lock the table.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DROP -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-danger">
+                        <div class="card-header bg-danger text-white">
+                            <h3><i class="bi bi-trash me-2"></i> DROP Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Removes database objects completely.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Drop table
+DROP TABLE employees;
+
+-- Drop database
+DROP DATABASE company;
+
+-- Safe drop
+DROP TABLE IF EXISTS temp_data;</pre>
+                            </div>
+                            <div class="alert alert-danger mt-3">
+                                <strong>Warning:</strong> DROP operations are irreversible. Always backup first.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TRUNCATE -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-secondary">
+                        <div class="card-header bg-secondary text-white">
+                            <h3><i class="bi bi-arrow-repeat me-2"></i> TRUNCATE Statement</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Removes all records but keeps the table structure.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Remove all data but keep table
+TRUNCATE TABLE employees;
+
+-- Difference from DELETE
+-- TRUNCATE is DDL (faster, no logging, resets auto-increment)
+-- DELETE is DML (slower, logged, doesn't reset auto-increment)</pre>
+                            </div>
+                            <div class="alert alert-info mt-3">
+                                <strong>Tip:</strong> Use TRUNCATE when you need to quickly empty a table.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subqueries Section -->
+        <section id="subqueries" class="py-5">
+            <h2 class="border-bottom pb-2 mb-4">Subqueries</h2>
+            
+            <div class="row g-4">
+                <!-- Basic Subqueries -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-success">
+                        <div class="card-header bg-success text-white">
+                            <h3><i class="bi bi-collection me-2"></i> Basic Subqueries</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">A query nested inside another query.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- In WHERE clause
+SELECT first_name, last_name, salary
+FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
+
+-- In FROM clause
+SELECT dept_id, avg_salary
+FROM (SELECT dept_id, AVG(salary) as avg_salary
+      FROM employees
+      GROUP BY dept_id) AS dept_stats;</pre>
+                            </div>
+                            <div class="alert alert-success mt-3">
+                                <strong>Tip:</strong> Subqueries must return a single value when used in WHERE.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Correlated Subqueries -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-info">
+                        <div class="card-header bg-info text-white">
+                            <h3><i class="bi bi-collection-fill me-2"></i> Correlated Subqueries</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">References columns from the outer query.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Employees earning more than department average
+SELECT e.first_name, e.last_name, e.salary, e.dept_id
+FROM employees e
+WHERE salary > (SELECT AVG(salary)
+                FROM employees
+                WHERE dept_id = e.dept_id);
+
+-- Using EXISTS
+SELECT c.customer_name
+FROM customers c
+WHERE EXISTS (SELECT 1 FROM orders 
+              WHERE customer_id = c.customer_id);</pre>
+                            </div>
+                            <div class="alert alert-warning mt-3">
+                                <strong>Note:</strong> Correlated subqueries can be slow on large tables.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- IN, ANY, ALL -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-warning">
+                        <div class="card-header bg-warning text-dark">
+                            <h3><i class="bi bi-arrow-down-up me-2"></i> IN, ANY, ALL Operators</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Special operators for subquery comparisons.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- IN operator
+SELECT product_name, price
+FROM products
+WHERE product_id IN (SELECT product_id FROM order_items);
+
+-- ANY operator
+SELECT first_name, last_name, salary
+FROM employees
+WHERE salary > ANY (SELECT salary FROM managers);
+
+-- ALL operator
+SELECT first_name, last_name, salary
+FROM employees
+WHERE salary > ALL (SELECT salary FROM interns);</pre>
+                            </div>
+                            <div class="alert alert-info mt-3">
+                                <strong>Tip:</strong> ANY means "at least one", ALL means "every one".
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTEs -->
+                <div class="col-md-6">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h3><i class="bi bi-layers me-2"></i> Common Table Expressions</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Temporary result sets for complex queries.</p>
+                            <div class="bg-dark text-white p-3 rounded">
+                                <pre class="mb-0">-- Simple CTE
+WITH dept_stats AS (
+    SELECT dept_id, AVG(salary) as avg_salary
+    FROM employees
+    GROUP BY dept_id
+)
+SELECT d.dept_name, ds.avg_salary
+FROM departments d
+JOIN dept_stats ds ON d.dept_id = ds.dept_id;
+
+-- Recursive CTE
+WITH RECURSIVE emp_hierarchy AS (
+    -- Base case
+    SELECT emp_id, first_name, manager_id, 1 AS level
+    FROM employees WHERE manager_id IS NULL
+    
+    UNION ALL
+    
+    -- Recursive case
+    SELECT e.emp_id, e.first_name, e.manager_id, eh.level + 1
+    FROM employees e
+    JOIN emp_hierarchy eh ON e.manager_id = eh.emp_id
+)
+SELECT * FROM emp_hierarchy;</pre>
+                            </div>
+                            <div class="alert alert-success mt-3">
+                                <strong>Pro Tip:</strong> CTEs make complex queries more readable.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+         <!-- Join Basics -->
+          <section id="joins" class="mt-5">
+            <h1 class="border-bottom pb-2 mb-4">Joins</h1>
+            
+            <div class="card mb-4 mt-5">
+                <div class="card-header bg-primary text-white">
+                    <h2>Join Fundamentals</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>What is a Join?</h3>
+                            <p>A JOIN clause is used to combine rows from two or more tables, based on a related column between them.</p>
+                            <div class="alert alert-info">
+                                <strong>Analogy:</strong> Think of joins like merging two Excel sheets where one column matches.
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Why Use Joins?</h3>
+                            <ul>
+                                <li>Combine related data from multiple tables</li>
+                                <li>Reduce data duplication (normalization)</li>
+                                <li>Create more meaningful result sets</li>
+                                <li>Improve database organization</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4>Sample Tables for Our Examples</h4>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header bg-light">
+                                        <h5>Customers</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <pre class="mb-0">+-------------+---------------+
+| customer_id | customer_name |
++-------------+---------------+
+| 1           | John Doe      |
+| 2           | Jane Smith    |
+| 3           | Bob Johnson   |
++-------------+---------------+</pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header bg-light">
+                                        <h5>Orders</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <pre class="mb-0">+----------+-------------+------------+
+| order_id | customer_id | order_date |
++----------+-------------+------------+
+| 101      | 1           | 2023-01-15 |
+| 102      | 2           | 2023-01-16 |
+| 103      | 1           | 2023-01-17 |
++----------+-------------+------------+</pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header bg-light">
+                                        <h5>Products</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <pre class="mb-0">+------------+--------------+
+| product_id | product_name |
++------------+--------------+
+| 5001       | Laptop       |
+| 5002       | Smartphone   |
+| 5003       | Tablet       |
++------------+--------------+</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- INNER JOIN Deep Dive -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h2>INNER JOIN - Matching Data Only</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>How INNER JOIN Works</h3>
+                            <p>Returns only the rows where there is a match in both tables.</p>
+                            <div class="alert alert-secondary">
+                                <strong>Venn Diagram:</strong> Only the overlapping area of two circles.
+                            </div>
+                            <h4 class="mt-3">When to Use</h4>
+                            <ul>
+                                <li>When you only want matching records</li>
+                                <li>When you need data that exists in both tables</li>
+                                <li>For standard relationship queries</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Detailed Examples</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded mb-3">
+                                <pre>-- Basic INNER JOIN (same as JOIN)
+SELECT customers.customer_name, orders.order_date
+FROM customers
+INNER JOIN orders ON customers.customer_id = orders.customer_id;
+
+-- With table aliases for readability
+SELECT c.customer_name, o.order_date
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id;
+
+-- INNER JOIN with WHERE clause
+SELECT c.customer_name, o.order_date
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+WHERE o.order_date > '2023-01-15';
+
+-- INNER JOIN with multiple tables
+SELECT c.customer_name, o.order_date, p.product_name
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+JOIN products p ON oi.product_id = p.product_id;</pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4>Result of Basic INNER JOIN</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>customer_name</th>
+                                        <th>order_date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>2023-01-15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane Smith</td>
+                                        <td>2023-01-16</td>
+                                    </tr>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>2023-01-17</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="alert alert-warning mt-2">
+                            <strong>Note:</strong> Bob Johnson doesn't appear because he has no orders.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OUTER JOINS -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h2>OUTER JOINS - Including Non-Matching Rows</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h4>LEFT JOIN</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Returns all records from the left table, and matched records from the right table.</p>
+                                    <div class="code-block bg-dark text-white p-3 rounded">
+                                        <pre>SELECT c.customer_name, o.order_id
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id;</pre>
+                                    </div>
+                                    <div class="mt-3">
+                                        <strong>Result Includes:</strong>
+                                        <ul>
+                                            <li>All customers</li>
+                                            <li>Their orders (if any)</li>
+                                            <li>NULL for order columns if no match</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h4>RIGHT JOIN</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Returns all records from the right table, and matched records from the left table.</p>
+                                    <div class="code-block bg-dark text-white p-3 rounded">
+                                        <pre>SELECT c.customer_name, o.order_id
+FROM customers c
+RIGHT JOIN orders o ON c.customer_id = o.customer_id;</pre>
+                                    </div>
+                                    <div class="mt-3">
+                                        <strong>Result Includes:</strong>
+                                        <ul>
+                                            <li>All orders</li>
+                                            <li>Customer data (if match exists)</li>
+                                            <li>NULL for customer columns if no match</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h4>FULL OUTER JOIN</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Returns all records when there's a match in either table. (Simulated in MySQL)</p>
+                                    <div class="code-block bg-dark text-white p-3 rounded">
+                                        <pre>SELECT c.customer_name, o.order_id
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+UNION
+SELECT c.customer_name, o.order_id
+FROM customers c
+RIGHT JOIN orders o ON c.customer_id = o.customer_id
+WHERE c.customer_id IS NULL;</pre>
+                                    </div>
+                                    <div class="mt-3">
+                                        <strong>Result Includes:</strong>
+                                        <ul>
+                                            <li>All customers and all orders</li>
+                                            <li>NULLs where no matches exist</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4>LEFT JOIN Result Example</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>customer_name</th>
+                                        <th>order_id</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>101</td>
+                                    </tr>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>103</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane Smith</td>
+                                        <td>102</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bob Johnson</td>
+                                        <td>NULL</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="alert alert-success mt-2">
+                            <strong>Key Point:</strong> LEFT JOIN ensures all customers appear, even without orders.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Special Join Types -->
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h2>Special Join Types</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>CROSS JOIN</h3>
+                            <p>Creates a Cartesian product - all possible combinations of rows.</p>
+                            <div class="code-block bg-dark text-white p-3 rounded mb-3">
+                                <pre>-- All possible customer-order combinations
+SELECT c.customer_name, o.order_id
+FROM customers c
+CROSS JOIN orders o;
+
+-- Equivalent to:
+SELECT c.customer_name, o.order_id
+FROM customers c, orders o;</pre>
+                            </div>
+                            <div class="alert alert-danger">
+                                <strong>Caution:</strong> Can produce very large result sets (3 customers × 3 orders = 9 rows).
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>SELF JOIN</h3>
+                            <p>Joins a table to itself, often for hierarchical data.</p>
+                            <div class="code-block bg-dark text-white p-3 rounded">
+                                <pre>-- Employees and their managers
+SELECT e.employee_name AS employee, 
+       m.employee_name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.employee_id;
+
+-- Product categories and parent categories
+SELECT child.category_name AS child,
+       parent.category_name AS parent
+FROM categories child
+LEFT JOIN categories parent ON child.parent_id = parent.category_id;</pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h3>NATURAL JOIN</h3>
+                            <p>Automatically joins tables on columns with the same names.</p>
+                            <div class="code-block bg-dark text-white p-3 rounded">
+                                <pre>-- Joins on customer_id automatically
+SELECT c.customer_name, o.order_date
+FROM customers c
+NATURAL JOIN orders o;</pre>
+                            </div>
+                            <div class="alert alert-warning">
+                                <strong>Warning:</strong> Not recommended - can cause unexpected results if schema changes.
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>JOIN with USING</h3>
+                            <p>Simplifies syntax when join columns have the same name.</p>
+                            <div class="code-block bg-dark text-white p-3 rounded">
+                                <pre>-- More concise than ON syntax
+SELECT c.customer_name, o.order_date
+FROM customers c
+JOIN orders o USING (customer_id);</pre>
+                            </div>
+                            <div class="alert alert-info">
+                                <strong>Tip:</strong> Cleaner than ON when column names match exactly.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Join Practice Exercises -->
+            <div class="card mb-5">
+                <div class="card-header bg-dark text-white">
+                    <h2>Practice Exercises</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 1: Basic Join</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Write a query to show all orders with customer names and order dates.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution1">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution1">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>SELECT c.customer_name, o.order_id, o.order_date
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-3">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 2: Left Join</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>List all customers and any orders they've made (include customers with no orders).</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution2">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution2">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>SELECT c.customer_name, o.order_id
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 3: Multi-table Join</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Show customer names, order dates, and product names for all orders.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution3">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution3">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>SELECT c.customer_name, o.order_date, p.product_name
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+JOIN products p ON oi.product_id = p.product_id;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 4: Self Join</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create an employee-manager listing showing employee names with their manager's names.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution4">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution4">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>SELECT e.employee_name, m.employee_name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.employee_id;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- MySQL Triggers Section - Enhanced -->
+        <section id="triggers" >
+            <h2 class="border-bottom pb-2 mb-4">Triggers</h2>
+            
+            <!-- Trigger Basics -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h2>Trigger Fundamentals</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>What is a Trigger?</h3>
+                            <p>A trigger is a stored procedure that automatically executes when a specified event occurs in the database.</p>
+                            <div class="alert alert-info">
+                                <strong>Analogy:</strong> Like a motion-activated light that turns on when someone enters a room.
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Why Use Triggers?</h3>
+                            <ul>
+                                <li>Enforce business rules</li>
+                                <li>Maintain audit trails</li>
+                                <li>Validate data before insertion</li>
+                                <li>Automate denormalization</li>
+                                <li>Implement complex defaults</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4>Trigger Components</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Component</th>
+                                        <th>Description</th>
+                                        <th>Options</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Timing</td>
+                                        <td>When the trigger executes</td>
+                                        <td>BEFORE or AFTER</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Event</td>
+                                        <td>The operation that fires the trigger</td>
+                                        <td>INSERT, UPDATE, DELETE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Table</td>
+                                        <td>The table the trigger is attached to</td>
+                                        <td>Any database table</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Body</td>
+                                        <td>The SQL statements to execute</td>
+                                        <td>Valid SQL statements</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trigger Creation -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h2>Creating Triggers</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Basic Syntax</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded">
+                                <pre>CREATE TRIGGER trigger_name
+{BEFORE|AFTER} {INSERT|UPDATE|DELETE}
+ON table_name FOR EACH ROW
+trigger_body;</pre>
+                            </div>
+                            <div class="alert alert-warning mt-3">
+                                <strong>Note:</strong> In MySQL, you often need to change the delimiter when creating triggers.
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Accessing Data</h3>
+                            <p>Within triggers, you can reference:</p>
+                            <ul>
+                                <li><strong>NEW:</strong> New row data (for INSERT/UPDATE)</li>
+                                <li><strong>OLD:</strong> Old row data (for UPDATE/DELETE)</li>
+                            </ul>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Trigger Type</th>
+                                            <th>NEW available</th>
+                                            <th>OLD available</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>INSERT</td>
+                                            <td>Yes</td>
+                                            <td>No</td>
+                                        </tr>
+                                        <tr>
+                                            <td>UPDATE</td>
+                                            <td>Yes</td>
+                                            <td>Yes</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DELETE</td>
+                                            <td>No</td>
+                                            <td>Yes</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3>Complete Trigger Examples</h3>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-light">
+                                        <h4>Audit Logging</h4>
+                                    </div>
+                                    <div class="card-body bg-dark text-white">
+                                        <pre class="mb-0">DELIMITER $$
+CREATE TRIGGER after_order_insert
+AFTER INSERT ON orders
+FOR EACH ROW
+BEGIN
+    INSERT INTO order_audit 
+    (order_id, action, action_time)
+    VALUES (NEW.order_id, 'INSERT', NOW());
+END$$
+DELIMITER ;</pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-light">
+                                        <h4>Data Validation</h4>
+                                    </div>
+                                    <div class="card-body bg-dark text-white">
+                                        <pre class="mb-0">DELIMITER $$
+CREATE TRIGGER before_salary_update
+BEFORE UPDATE ON employees
+FOR EACH ROW
+BEGIN
+    IF NEW.salary < 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Salary cannot be negative';
+    END IF;
+END$$
+DELIMITER ;</pre>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-light">
+                                        <h4>Derived Data</h4>
+                                    </div>
+                                    <div class="card-body bg-dark text-white">
+                                        <pre class="mb-0">DELIMITER $$
+CREATE TRIGGER after_order_item_insert
+AFTER INSERT ON order_items
+FOR EACH ROW
+BEGIN
+    UPDATE orders
+    SET total_amount = total_amount + 
+        (NEW.quantity * NEW.unit_price)
+    WHERE order_id = NEW.order_id;
+END$$
+DELIMITER ;</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trigger Management -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h2>Managing Triggers</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Viewing Triggers</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded">
+                                <pre>-- List all triggers in the database
+SHOW TRIGGERS;
+
+-- Show triggers for a specific table
+SHOW TRIGGERS LIKE 'orders%';
+
+-- Get trigger details from information_schema
+SELECT * FROM information_schema.triggers
+WHERE trigger_schema = 'your_database';</pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Modifying/Dropping Triggers</h3>
+                            <div class="code-block bg-dark text-white p-3 rounded">
+                                <pre>-- Drop a trigger
+DROP TRIGGER IF EXISTS before_salary_update;
+
+-- MySQL doesn't have ALTER TRIGGER
+-- You must DROP and CREATE again</pre>
+                            </div>
+                            <div class="alert alert-warning mt-3">
+                                <strong>Important:</strong> There's no ALTER TRIGGER in MySQL. You must drop and recreate.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3>Trigger Limitations</h3>
+                        <div class="alert alert-danger">
+                            <ul>
+                                <li>Cannot use CALL to stored procedures that return result sets</li>
+                                <li>Cannot use transactions (START TRANSACTION, COMMIT, ROLLBACK)</li>
+                                <li>Cannot modify the table that the trigger is fired for</li>
+                                <li>Limited debugging capabilities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trigger Best Practices -->
+            <div class="card mb-5">
+                <div class="card-header bg-warning text-dark">
+                    <h2>Trigger Best Practices</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100 border-success">
+                                <div class="card-header bg-success text-white">
+                                    <h4>Do</h4>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li>Use for audit logging and data validation</li>
+                                        <li>Keep trigger logic simple and focused</li>
+                                        <li>Document triggers thoroughly</li>
+                                        <li>Test triggers with various scenarios</li>
+                                        <li>Consider performance impact</li>
+                                        <li>Use BEFORE triggers for validation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 border-danger">
+                                <div class="card-header bg-danger text-white">
+                                    <h4>Don't</h4>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li>Implement complex business logic</li>
+                                        <li>Create recursive trigger chains</li>
+                                        <li>Use when constraints would suffice</li>
+                                        <li>Overuse - they can make debugging difficult</li>
+                                        <li>Forget they exist (documentation is key)</li>
+                                        <li>Assume trigger execution order</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3>Trigger Alternatives</h3>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Requirement</th>
+                                        <th>Trigger Alternative</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Data validation</td>
+                                        <td>CHECK constraints, foreign keys</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Simple calculations</td>
+                                        <td>Computed columns (MySQL 5.7+)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Complex business logic</td>
+                                        <td>Application code, stored procedures</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Audit logging</td>
+                                        <td>Application logging, database events</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trigger Exercises -->
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h2>Trigger Exercises</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 1: Audit Trigger</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create a trigger that logs all changes to product prices to an audit table.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution5">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution5">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>DELIMITER $$
+CREATE TRIGGER after_product_price_update
+AFTER UPDATE ON products
+FOR EACH ROW
+BEGIN
+    IF OLD.price != NEW.price THEN
+        INSERT INTO price_audit
+        (product_id, old_price, new_price, change_date)
+        VALUES (NEW.product_id, OLD.price, NEW.price, NOW());
+    END IF;
+END$$
+DELIMITER ;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 2: Validation Trigger</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create a trigger that prevents orders with quantities less than 1.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution6">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution6">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>DELIMITER $$
+CREATE TRIGGER before_order_item_insert
+BEFORE INSERT ON order_items
+FOR EACH ROW
+BEGIN
+    IF NEW.quantity < 1 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Quantity must be at least 1';
+    END IF;
+END$$
+DELIMITER ;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 3: Derived Data</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create a trigger that maintains a denormalized order count on the customers table.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution7">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution7">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>DELIMITER $$
+CREATE TRIGGER after_order_insert
+AFTER INSERT ON orders
+FOR EACH ROW
+BEGIN
+    UPDATE customers
+    SET order_count = order_count + 1
+    WHERE customer_id = NEW.customer_id;
+END$$
+DELIMITER ;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-secondary text-white">
+                                    <h4>Exercise 4: Complex Validation</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p>Create a trigger that prevents an employee's salary from being reduced by more than 10%.</p>
+                                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#solution8">Show Solution</button>
+                                    <div class="collapse mt-2" id="solution8">
+                                        <div class="card card-body bg-dark text-white">
+                                            <pre>DELIMITER $$
+CREATE TRIGGER before_employee_salary_update
+BEFORE UPDATE ON employees
+FOR EACH ROW
+BEGIN
+    IF NEW.salary < OLD.salary * 0.9 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Cannot reduce salary by more than 10%';
+    END IF;
+END$$
+DELIMITER ;</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+        
+        <!-- Interview Questions Section -->
+        <section id="interview" class="py-5 container">
+            <h2 class="section-title">20 MySQL Interview Questions & Answers</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>1. What's the difference between CHAR and VARCHAR?</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer1">Show Answer</button>
+                        <div class="answer-block collapse" id="answer1">
+                            <p><strong>CHAR</strong> is fixed-length while <strong>VARCHAR</strong> is variable-length:</p>
+                            <ul>
+                                <li>CHAR always uses the same amount of storage space (padded with spaces)</li>
+                                <li>VARCHAR only uses as much space as needed (plus 1-2 bytes for length)</li>
+                                <li>CHAR is faster for fixed-length data (like codes or hashes)</li>
+                                <li>VARCHAR is more space-efficient for variable-length data</li>
+                            </ul>
+                            <div class="code-block">
+                                <pre>CREATE TABLE example (
+    fixed_code CHAR(5),    -- Always uses 5 bytes
+    variable_name VARCHAR(50) -- Uses only needed space
+);</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional interview questions -->
+                <!-- ... (rest of the interview questions section) ... -->
+                 <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>2. Explain the different types of indexes in MySQL.</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer2">Show Answer</button>
+                        <div class="answer-block collapse" id="answer2">
+                            <p>MySQL supports several index types:</p>
+                            <ul>
+                                <li><strong>PRIMARY KEY:</strong> Unique identifier for each row (automatically indexed)</li>
+                                <li><strong>UNIQUE INDEX:</strong> Ensures all values are distinct</li>
+                                <li><strong>INDEX/KEY:</strong> Regular index for improving query performance</li>
+                                <li><strong>FULLTEXT INDEX:</strong> For full-text searches on text columns</li>
+                                <li><strong>SPATIAL INDEX:</strong> For geographic data types</li>
+                                <li><strong>Composite Index:</strong> Index on multiple columns</li>
+                            </ul>
+                            <div class="code-block">
+                                <pre>-- Creating different indexes
+CREATE TABLE products (
+    id INT PRIMARY KEY,
+    sku VARCHAR(20) UNIQUE,
+    name VARCHAR(100),
+    description TEXT,
+    price DECIMAL(10,2),
+    INDEX (price),
+    FULLTEXT (name, description)
+);</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>3. How would you optimize a slow MySQL query?</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer3">Show Answer</button>
+                        <div class="answer-block collapse" id="answer3">
+                            <p>Query optimization steps:</p>
+                            <ol>
+                                <li>Use <code>EXPLAIN</code> to analyze the execution plan</li>
+                                <li>Add appropriate indexes on join/where/sort columns</li>
+                                <li>Limit the columns selected (avoid <code>SELECT *</code>)</li>
+                                <li>Add WHERE conditions to filter early</li>
+                                <li>Break complex queries into simpler ones</li>
+                                <li>Consider denormalization for frequently joined tables</li>
+                                <li>Use appropriate data types (smallest that fits)</li>
+                                <li>Optimize JOIN operations (smaller tables first)</li>
+                                <li>Use query caching where appropriate</li>
+                                <li>Consider partitioning large tables</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>4. What are stored procedures and when would you use them?</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer4">Show Answer</button>
+                        <div class="answer-block collapse" id="answer4">
+                            <p>Stored procedures are precompiled SQL statements stored in the database.</p>
+                            <p><strong>When to use:</strong></p>
+                            <ul>
+                                <li>Complex operations requiring multiple SQL statements</li>
+                                <li>Frequently used business logic</li>
+                                <li>Operations requiring transaction control</li>
+                                <li>Security (limit direct table access)</li>
+                                <li>Reduce network traffic (single call vs multiple queries)</li>
+                            </ul>
+                            <div class="code-block">
+                                <pre>DELIMITER //
+CREATE PROCEDURE process_order(IN order_id INT)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SELECT 'Error processing order' AS message;
+    END;
+    
+    START TRANSACTION;
+    
+    -- Update inventory
+    UPDATE products p
+    JOIN order_items oi ON p.product_id = oi.product_id
+    SET p.stock = p.stock - oi.quantity
+    WHERE oi.order_id = order_id;
+    
+    -- Mark order as processed
+    UPDATE orders 
+    SET status = 'Processed', 
+        processed_date = NOW()
+    WHERE order_id = order_id;
+    
+    COMMIT;
+    
+    SELECT 'Order processed successfully' AS message;
+END//
+DELIMITER ;</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>5. Explain the difference between MyISAM and InnoDB.</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer5">Show Answer</button>
+                        <div class="answer-block collapse" id="answer5">
+                            <div class="comparison-table table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>MyISAM</th>
+                                            <th>InnoDB</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Transaction Support</td>
+                                            <td>No</td>
+                                            <td>Yes (ACID compliant)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Foreign Keys</td>
+                                            <td>No</td>
+                                            <td>Yes</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Locking</td>
+                                            <td>Table-level</td>
+                                            <td>Row-level</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Crash Recovery</td>
+                                            <td>Poor</td>
+                                            <td>Good</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Full-text Search</td>
+                                            <td>Yes</td>
+                                            <td>Yes (MySQL 5.6+)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Performance</td>
+                                            <td>Faster reads</td>
+                                            <td>Better for mixed read/write</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>InnoDB is now the default storage engine in MySQL</strong> due to its transaction support and better reliability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>6. How do you handle NULL values in MySQL?</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer6">Show Answer</button>
+                        <div class="answer-block collapse" id="answer6">
+                            <p>NULL represents missing or unknown data. Key considerations:</p>
+                            <ul>
+                                <li>Use <code>IS NULL</code> and <code>IS NOT NULL</code> operators for comparison</li>
+                                <li>NULL values are ignored in aggregate functions (except COUNT(*))</li>
+                                <li>Use <code>IFNULL()</code> or <code>COALESCE()</code> to handle NULLs in expressions</li>
+                                <li>NULL-safe equality operator: <code><=></code></li>
+                                <li>NULL values sort differently depending on ORDER BY direction</li>
+                            </ul>
+                            <div class="code-block">
+                                <pre>-- Find employees without a department
+SELECT * FROM employees WHERE dept_id IS NULL;
+
+-- Replace NULL with default value
+SELECT product_name, IFNULL(stock, 0) AS stock 
+FROM products;
+
+-- NULL-safe comparison
+SELECT * FROM table WHERE column <=> NULL;
+
+-- COUNT behavior
+SELECT COUNT(*) FROM table;          -- Counts all rows
+SELECT COUNT(column) FROM table;     -- Counts non-NULL values</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>7. What are MySQL views and what are their advantages?</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer7">Show Answer</button>
+                        <div class="answer-block collapse" id="answer7">
+                            <p>Views are virtual tables based on the result set of a SQL query.</p>
+                            <p><strong>Advantages:</strong></p>
+                            <ul>
+                                <li><strong>Security:</strong> Restrict access to specific columns/rows</li>
+                                <li><strong>Simplification:</strong> Hide complex queries behind simple interface</li>
+                                <li><strong>Consistency:</strong> Centralize business logic</li>
+                                <li><strong>Logical organization:</strong> Present data in a more meaningful way</li>
+                            </ul>
+                            <div class="code-block">
+                                <pre>-- Create a view
+CREATE VIEW active_customers AS
+SELECT customer_id, name, email, last_purchase_date
+FROM customers
+WHERE status = 'Active' AND last_purchase_date > DATE_SUB(NOW(), INTERVAL 1 YEAR);
+
+-- Use the view
+SELECT * FROM active_customers ORDER BY last_purchase_date DESC;
+
+-- Updatable views (with certain restrictions)
+CREATE VIEW customer_emails AS
+SELECT customer_id, name, email
+FROM customers;
+
+-- Can update underlying data through view
+UPDATE customer_emails SET email = 'new@email.com' WHERE customer_id = 100;</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>8. Explain MySQL transactions with examples.</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer8">Show Answer</button>
+                        <div class="answer-block collapse" id="answer8">
+                            <p>Transactions group SQL statements into atomic units of work (ACID properties).</p>
+                            <div class="code-block">
+                                <pre>-- Basic transaction
+START TRANSACTION;
+
+UPDATE accounts SET balance = balance - 100 WHERE account_id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE account_id = 2;
+
+-- If both succeed
+COMMIT;
+
+-- If any fails
+ROLLBACK;
+
+-- Transaction with savepoints
+START TRANSACTION;
+
+INSERT INTO orders (customer_id, order_date) VALUES (10, NOW());
+SET @order_id = LAST_INSERT_ID();
+
+SAVEPOINT order_created;
+
+INSERT INTO order_items (order_id, product_id, quantity)
+VALUES (@order_id, 101, 2);
+
+-- If items added successfully
+COMMIT;
+
+-- If item addition fails
+ROLLBACK TO order_created;
+-- Then either try again or ROLLBACK completely</pre>
+                            </div>
+                            <p><strong>ACID Properties:</strong></p>
+                            <ul>
+                                <li><strong>Atomicity:</strong> All operations succeed or none do</li>
+                                <li><strong>Consistency:</strong> Database remains in valid state</li>
+                                <li><strong>Isolation:</strong> Transactions don't interfere</li>
+                                <li><strong>Durability:</strong> Committed changes persist</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>9. What are the different MySQL join types with examples?</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer9">Show Answer</button>
+                        <div class="answer-block collapse" id="answer9">
+                            <div class="code-block">
+                                <pre>-- INNER JOIN (only matching rows)
+SELECT e.name, d.department_name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id;
+
+-- LEFT JOIN (all from left, matching from right)
+SELECT c.customer_name, o.order_date
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id;
+
+-- RIGHT JOIN (all from right, matching from left)
+SELECT o.order_id, p.product_name
+FROM orders o
+RIGHT JOIN products p ON o.product_id = p.product_id;
+
+-- FULL OUTER JOIN (all from both, matching where exists)
+-- MySQL doesn't have FULL JOIN, simulate with UNION:
+SELECT e.name, d.department_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id
+UNION
+SELECT e.name, d.department_name
+FROM employees e
+RIGHT JOIN departments d ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;
+
+-- CROSS JOIN (Cartesian product)
+SELECT s.size, c.color 
+FROM sizes s
+CROSS JOIN colors c;</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="interview-question">
+                        <h4>10. How would you improve database performance?</h4>
+                        <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer10">Show Answer</button>
+                        <div class="answer-block collapse" id="answer10">
+                            <p><strong>Database Performance Optimization Techniques:</strong></p>
+                            <ol>
+                                <li><strong>Indexing:</strong> Proper indexes on frequently queried columns</li>
+                                <li><strong>Query Optimization:</strong> Analyze and rewrite inefficient queries</li>
+                                <li><strong>Normalization:</strong> Proper table structure to minimize redundancy</li>
+                                <li><strong>Caching:</strong> Implement query caching and application caching</li>
+                                <li><strong>Configuration:</strong> Tune MySQL server parameters (buffer sizes, etc.)</li>
+                                <li><strong>Partitioning:</strong> Split large tables into manageable pieces</li>
+                                <li><strong>Hardware:</strong> Adequate RAM, fast disks, proper CPU</li>
+                                <li><strong>Connection Pooling:</strong> Reuse database connections</li>
+                                <li><strong>Monitoring:</strong> Identify bottlenecks with tools like Performance Schema</li>
+                                <li><strong>Archiving:</strong> Move old data to archive tables</li>
+                            </ol>
+                            <div class="best-practice">
+                                <strong>Pro Tip:</strong> Always measure performance before and after optimizations to verify improvements.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-primary" id="showMoreQuestions">Show More Questions</button>
+            </div>
+
+            <div id="moreQuestions" style="display: none;">
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>11. Explain MySQL user management and privileges.</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer11">Show Answer</button>
+                            <div class="answer-block collapse" id="answer11">
+                                <p>MySQL has a sophisticated privilege system:</p>
+                                <div class="code-block">
+                                    <pre>-- Create user
+CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'secure_password';
+
+-- Grant privileges
+GRANT SELECT, INSERT, UPDATE ON database.* TO 'app_user'@'localhost';
+
+-- Grant all privileges
+GRANT ALL PRIVILEGES ON database.* TO 'admin'@'%';
+
+-- Revoke privileges
+REVOKE DELETE ON database.* FROM 'app_user'@'localhost';
+
+-- Show grants
+SHOW GRANTS FOR 'app_user'@'localhost';
+
+-- Remove user
+DROP USER 'temp_user'@'%';
+
+-- Common privilege types:
+-- SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, 
+-- ALTER, INDEX, CREATE VIEW, TRIGGER, etc.</pre>
+                                </div>
+                                <p><strong>Best Practices:</strong></p>
+                                <ul>
+                                    <li>Follow principle of least privilege</li>
+                                    <li>Use strong passwords</li>
+                                    <li>Limit remote access (% host)</li>
+                                    <li>Regularly review user privileges</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>12. What are MySQL temporary tables and when to use them?</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer12">Show Answer</button>
+                            <div class="answer-block collapse" id="answer12">
+                                <p>Temporary tables exist only for the duration of a session.</p>
+                                <div class="code-block">
+                                    <pre>-- Create temporary table
+CREATE TEMPORARY TABLE temp_orders AS
+SELECT customer_id, SUM(amount) as total
+FROM orders
+WHERE order_date > '2023-01-01'
+GROUP BY customer_id;
+
+-- Use temporary table
+SELECT c.customer_name, t.total
+FROM customers c
+JOIN temp_orders t ON c.customer_id = t.customer_id
+ORDER BY t.total DESC;
+
+-- Automatically dropped when session ends
+-- Or can explicitly drop:
+DROP TEMPORARY TABLE IF EXISTS temp_orders;</pre>
+                                </div>
+                                <p><strong>When to use:</strong></p>
+                                <ul>
+                                    <li>Intermediate results in complex queries</li>
+                                    <li>Session-specific data storage</li>
+                                    <li>Breaking down complex operations</li>
+                                    <li>Avoiding repeated subqueries</li>
+                                </ul>
+                                <div class="note">
+                                    <strong>Note:</strong> Temporary tables are only visible to the creating session.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>13. Explain MySQL replication and its benefits.</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer13">Show Answer</button>
+                            <div class="answer-block collapse" id="answer13">
+                                <p>MySQL replication copies data from a master to one or more slaves.</p>
+                                <p><strong>Benefits:</strong></p>
+                                <ul>
+                                    <li><strong>Scalability:</strong> Distribute read operations</li>
+                                    <li><strong>High Availability:</strong> Failover if master fails</li>
+                                    <li><strong>Backup:</strong> Use slaves for backups</li>
+                                    <li><strong>Analytics:</strong> Run reports on slaves</li>
+                                </ul>
+                                <p><strong>Replication Types:</strong></p>
+                                <ol>
+                                    <li><strong>Master-Slave:</strong> One-directional</li>
+                                    <li><strong>Master-Master:</strong> Bidirectional</li>
+                                    <li><strong>Group Replication:</strong> Multi-master</li>
+                                    <li><strong>GTID Replication:</strong> Global Transaction ID</li>
+                                </ol>
+                                <div class="best-practice">
+                                    <strong>Configuration Steps:</strong>
+                                    <ol>
+                                        <li>Enable binary logging on master</li>
+                                        <li>Create replication user</li>
+                                        <li>Configure slave with master details</li>
+                                        <li>Start replication</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>14. How do you backup and restore MySQL databases?</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer14">Show Answer</button>
+                            <div class="answer-block collapse" id="answer14">
+                                <p><strong>Backup Methods:</strong></p>
+                                <div class="code-block">
+                                    <pre># mysqldump (logical backup)
+mysqldump -u root -p database_name > backup.sql
+
+# Backup all databases
+mysqldump -u root -p --all-databases > full_backup.sql
+
+# Backup with compression
+mysqldump -u root -p database_name | gzip > backup.sql.gz
+
+# Physical backup (copy data files)
+# Requires MySQL to be stopped or using LVM snapshots
+
+# MySQL Enterprise Backup (for InnoDB hot backups)</pre>
+                                </div>
+                                <p><strong>Restore Methods:</strong></p>
+                                <div class="code-block">
+                                    <pre># From mysqldump
+mysql -u root -p database_name < backup.sql
+
+# For compressed backup
+gunzip < backup.sql.gz | mysql -u root -p database_name
+
+# Point-in-time recovery
+mysqlbinlog binlog.000123 | mysql -u root -p</pre>
+                                </div>
+                                <p><strong>Best Practices:</strong></p>
+                                <ul>
+                                    <li>Regular automated backups</li>
+                                    <li>Test restore procedures</li>
+                                    <li>Store backups off-site</li>
+                                    <li>Consider incremental backups for large databases</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>15. What are MySQL window functions?</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer15">Show Answer</button>
+                            <div class="answer-block collapse" id="answer15">
+                                <p>Window functions perform calculations across a set of table rows related to the current row.</p>
+                                <div class="code-block">
+                                    <pre>-- Ranking employees by salary in each department
+SELECT 
+    emp_id, 
+    first_name, 
+    salary,
+    dept_id,
+    RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) as dept_rank
+FROM employees;
+
+-- Common window functions:
+-- RANK(), DENSE_RANK(), ROW_NUMBER()
+-- LEAD(), LAG() (access previous/next rows)
+-- FIRST_VALUE(), LAST_VALUE()
+-- NTILE() (divide into buckets)
+-- Aggregate functions with OVER clause
+
+-- Running total example
+SELECT 
+    order_date,
+    amount,
+    SUM(amount) OVER (ORDER BY order_date) as running_total
+FROM orders;
+
+-- Moving average example
+SELECT 
+    date,
+    sales,
+    AVG(sales) OVER (ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) 
+    AS weekly_avg
+FROM daily_sales;</pre>
+                                </div>
+                                <p><strong>Note:</strong> Window functions were added in MySQL 8.0.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>16. Explain MySQL query execution plan.</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer16">Show Answer</button>
+                            <div class="answer-block collapse" id="answer16">
+                                <p>The execution plan shows how MySQL executes a query.</p>
+                                <div class="code-block">
+                                    <pre>-- Basic EXPLAIN
+EXPLAIN SELECT * FROM employees WHERE last_name = 'Smith';
+
+-- EXPLAIN ANALYZE (MySQL 8.0+)
+EXPLAIN ANALYZE SELECT * FROM orders WHERE customer_id = 100;
+
+-- Key columns to understand:
+-- id: Sequence number in execution plan
+-- select_type: Type of SELECT (SIMPLE, PRIMARY, SUBQUERY, etc.)
+-- table: Table being accessed
+-- type: Join type (ALL, index, range, ref, eq_ref, const)
+-- possible_keys: Which indexes could be used
+-- key: Which index is actually used
+-- rows: Estimated rows to examine
+-- Extra: Additional information (Using where, Using index, etc.)
+
+-- Optimizing based on EXPLAIN:
+-- 1. Look for ALL in type column (full table scan)
+-- 2. Check if proper indexes are being used
+-- 3. Watch for "Using temporary" or "Using filesort"
+-- 4. Consider rewriting queries with high rows estimates</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>17. What are common MySQL performance bottlenecks?</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer17">Show Answer</button>
+                            <div class="answer-block collapse" id="answer17">
+                                <p><strong>Common MySQL Performance Issues:</strong></p>
+                                <ol>
+                                    <li><strong>Poorly Designed Schema:</strong>
+                                        <ul>
+                                            <li>Lack of proper indexes</li>
+                                            <li>Incorrect data types</li>
+                                            <li>Over-normalization</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Inefficient Queries:</strong>
+                                        <ul>
+                                            <li>Full table scans</li>
+                                            <li>Complex joins</li>
+                                            <li>Unnecessary columns in SELECT</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Configuration Issues:</strong>
+                                        <ul>
+                                            <li>Insufficient buffer sizes</li>
+                                            <li>Default configurations</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Hardware Limitations:</strong>
+                                        <ul>
+                                            <li>Insufficient RAM</li>
+                                            <li>Slow disk I/O</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Lock Contention:</strong>
+                                        <ul>
+                                            <li>Long-running transactions</li>
+                                            <li>Table-level locks (MyISAM)</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                                <div class="best-practice">
+                                    <strong>Diagnosis Tools:</strong>
+                                    <ul>
+                                        <li>EXPLAIN</li>
+                                        <li>Slow query log</li>
+                                        <li>Performance Schema</li>
+                                        <li>SHOW PROCESSLIST</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>18. How do you handle large datasets in MySQL?</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer18">Show Answer</button>
+                            <div class="answer-block collapse" id="answer18">
+                                <p><strong>Strategies for Large Datasets:</strong></p>
+                                <ol>
+                                    <li><strong>Partitioning:</strong> Split tables by range, list, hash, or key
+                                        <div class="code-block">
+                                            <pre>CREATE TABLE sales (
+    id INT,
+    sale_date DATE,
+    amount DECIMAL(10,2)
+) PARTITION BY RANGE (YEAR(sale_date)) (
+    PARTITION p2020 VALUES LESS THAN (2021),
+    PARTITION p2021 VALUES LESS THAN (2022),
+    PARTITION p2022 VALUES LESS THAN (2023),
+    PARTITION pmax VALUES LESS THAN MAXVALUE
+);</pre>
+                                        </div>
+                                    </li>
+                                    <li><strong>Sharding:</strong> Distribute data across multiple servers</li>
+                                    <li><strong>Archiving:</strong> Move old data to separate tables</li>
+                                    <li><strong>Optimized Queries:</strong> Limit data retrieved</li>
+                                    <li><strong>Indexing Strategy:</strong> Proper indexes for large tables</li>
+                                    <li><strong>Batch Processing:</strong> Process in chunks</li>
+                                    <li><strong>Denormalization:</strong> Reduce joins for read-heavy workloads</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>19. Explain MySQL security best practices.</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer19">Show Answer</button>
+                            <div class="answer-block collapse" id="answer19">
+                                <p><strong>MySQL Security Recommendations:</strong></p>
+                                <ol>
+                                    <li><strong>User Privileges:</strong>
+                                        <ul>
+                                            <li>Follow principle of least privilege</li>
+                                            <li>Grant only necessary permissions</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Authentication:</strong>
+                                        <ul>
+                                            <li>Use strong passwords</li>
+                                            <li>Consider SSL for connections</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Network Security:</strong>
+                                        <ul>
+                                            <li>Limit remote access</li>
+                                            <li>Use firewalls</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Data Protection:</strong>
+                                        <ul>
+                                            <li>Encrypt sensitive data</li>
+                                            <li>Consider TDE (Transparent Data Encryption)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Auditing:</strong>
+                                        <ul>
+                                            <li>Enable general query log for critical systems</li>
+                                            <li>Regularly review user privileges</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Updates:</strong>
+                                        <ul>
+                                            <li>Keep MySQL updated</li>
+                                            <li>Apply security patches</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="interview-question">
+                            <h4>20. What are some MySQL alternatives and when would you use them?</h4>
+                            <button class="btn btn-sm btn-primary mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#answer20">Show Answer</button>
+                            <div class="answer-block collapse" id="answer20">
+                                <div class="comparison-table table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Database</th>
+                                                <th>When to Consider</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>PostgreSQL</td>
+                                                <td>Complex queries, advanced features, GIS</td>
+                                            </tr>
+                                            <tr>
+                                                <td>MariaDB</td>
+                                                <td>Drop-in MySQL replacement, open-source focus</td>
+                                            </tr>
+                                            <tr>
+                                                <td>MongoDB</td>
+                                                <td>Document storage, flexible schema</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Redis</td>
+                                                <td>Caching, real-time data</td>
+                                            </tr>
+                                            <tr>
+                                                <td>SQLite</td>
+                                                <td>Embedded applications, local storage</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Oracle</td>
+                                                <td>Enterprise features, large-scale systems</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Amazon Aurora</td>
+                                                <td>Cloud-native, high availability</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p><strong>Considerations for Choosing:</strong></p>
+                                <ul>
+                                    <li>Data structure (relational vs document vs key-value)</li>
+                                    <li>Scalability requirements</li>
+                                    <li>Budget constraints</li>
+                                    <li>Team expertise</li>
+                                    <li>Cloud vs on-premise</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section  class="py-5 bg-light">
+  <div class="container">
+    <h2 class="mb-4">MySQL Knowledge Check</h2>
+            
+    <!-- Question 1 -->
+    <div class="card mb-4 border-start border-4 border-primary shadow">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Question 1: String Concatenation</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">Which function would you use to combine first and last names with a space in between?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q1">
+            SUBSTRING()
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q1" checked>
+            <strong>CONCAT()</strong> <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q1">
+            COALESCE()
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q1">
+            MERGE()
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="card mb-4 border-start border-4 border-success shadow">
+      <div class="card-header bg-success text-white">
+        <h4 class="mb-0">Question 2: JOIN Types</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">Which JOIN type returns only rows that have matches in both tables?</p>
+        <div class="list-group">
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q2" checked>
+            <strong>INNER JOIN</strong> <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q2">
+            LEFT JOIN
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q2">
+            RIGHT JOIN
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q2">
+            FULL JOIN
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="card mb-4 border-start border-4 border-warning shadow">
+      <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0">Question 3: Triggers</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">What is the purpose of the DELIMITER command when creating triggers?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q3">
+            To specify which database to create the trigger in
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q3">
+            To define the trigger's execution timing
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q3" checked>
+            <strong>To temporarily change the statement terminator for multi-statement triggers</strong> 
+            <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q3">
+            To determine which user owns the trigger
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="card mb-4 border-start border-4 border-danger shadow">
+      <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Question 4: Aggregate Functions</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">Which of these is NOT an aggregate function?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q4">
+            COUNT()
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q4">
+            AVG()
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q4">
+            SUM()
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q4" checked>
+            <strong>CONCAT()</strong> <span class="badge bg-success float-end">Correct</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="card mb-4 border-start border-4 border-info shadow">
+      <div class="card-header bg-info text-white">
+        <h4 class="mb-0">Question 5: JOIN Simulation</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">How would you simulate a FULL OUTER JOIN in MySQL?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q5">
+            Using NATURAL JOIN
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q5">
+            Using CROSS JOIN
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q5" checked>
+            <strong>Using UNION of LEFT and RIGHT joins</strong> 
+            <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q5">
+            Using SELF JOIN
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="card mb-4 border-start border-4 border-secondary shadow">
+      <div class="card-header bg-secondary text-white">
+        <h4 class="mb-0">Question 6: Date Functions</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">Which function would return the current date and time?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q6">
+            CURRENT_DATE()
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q6">
+            GETDATE()
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q6" checked>
+            <strong>NOW()</strong> <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q6">
+            TODAY()
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="card mb-4 border-start border-4 border-primary shadow">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Question 7: HAVING Clause</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">What is the purpose of the HAVING clause?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q7">
+            To filter rows before they are grouped
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q7" checked>
+            <strong>To filter groups after the GROUP BY is applied</strong> 
+            <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q7">
+            To specify which columns to include in the result
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q7">
+            To determine the order of the results
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 8 - Special Styled Card -->
+    <div class="card mb-4 border-4 border-success shadow-lg">
+      <div class="card-header bg-success bg-opacity-25">
+        <h4 class="mb-0 text-success">
+          <i class="bi bi-code-slash me-2"></i>
+          Question 8: User-Defined Functions
+        </h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">Which of these is a valid way to create a user-defined function?</p>
+        
+        <div class="row g-4">
+          <!-- Option A -->
+          <div class="col-md-6">
+            <div class="card h-100 border-success border-2">
+              <div class="card-body">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="q8" id="q8a" checked>
+                  <label class="form-check-label w-100" for="q8a">
+                    <pre class="bg-light p-3 rounded text-success"><code>CREATE FUNCTION CalculateTax(amount DECIMAL) 
+RETURNS DECIMAL
+DETERMINISTIC
+BEGIN
+    RETURN amount * 0.1;
+END</code></pre>
+                    <div class="d-flex align-items-center mt-2">
+                      <span class="badge bg-success me-2">Correct</span>
+                      <small class="text-muted">Complete function syntax</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Option B -->
+          <div class="col-md-6">
+            <div class="card h-100 border-warning border-2">
+              <div class="card-body">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="q8" id="q8b">
+                  <label class="form-check-label w-100" for="q8b">
+                    <pre class="bg-light p-3 rounded"><code>CREATE PROCEDURE TaxCalc(amount DECIMAL)
+BEGIN
+    SELECT amount * 0.1;
+END</code></pre>
+                    <div class="d-flex align-items-center mt-2">
+                      <span class="badge bg-warning text-dark me-2">Note</span>
+                      <small class="text-muted">This creates a procedure</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Option C -->
+          <div class="col-md-6">
+            <div class="card h-100 border-danger border-2">
+              <div class="card-body">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="q8" id="q8c">
+                  <label class="form-check-label w-100" for="q8c">
+                    <pre class="bg-light p-3 rounded"><code>FUNCTION TaxCalc(amount DECIMAL)
+RETURNS DECIMAL
+BEGIN
+    RETURN amount * 0.1;
+END</code></pre>
+                    <div class="d-flex align-items-center mt-2">
+                      <span class="badge bg-danger me-2">Error</span>
+                      <small class="text-muted">Missing CREATE keyword</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Option D -->
+          <div class="col-md-6">
+            <div class="card h-100 border-info border-2">
+              <div class="card-body">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="q8" id="q8d">
+                  <label class="form-check-label w-100" for="q8d">
+                    <pre class="bg-light p-3 rounded"><code>CREATE FUNCTION TaxCalc
+BEGIN
+    RETURN 10;
+END</code></pre>
+                    <div class="d-flex align-items-center mt-2">
+                      <span class="badge bg-info me-2">Incomplete</span>
+                      <small class="text-muted">Missing return type</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="card mb-4 border-start border-4 border-warning shadow">
+      <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0">Question 9: COALESCE Function</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">What does the COALESCE function do?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q9">
+            Combines multiple strings into one
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q9">
+            Rounds a number to the nearest integer
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q9" checked>
+            <strong>Returns the first non-NULL value in a list</strong> 
+            <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q9">
+            Calculates the average of a set of values
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="card mb-4 border-start border-4 border-info shadow">
+      <div class="card-header bg-info text-white">
+        <h4 class="mb-0">Question 10: JOIN Techniques</h4>
+      </div>
+      <div class="card-body">
+        <p class="card-text">Which JOIN type would you use to find records in one table with no match in another?</p>
+        <div class="list-group">
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q10">
+            INNER JOIN with WHERE condition
+          </label>
+          <label class="list-group-item list-group-item-success">
+            <input class="form-check-input me-2" type="radio" name="q10" checked>
+            <strong>LEFT JOIN with IS NULL check</strong> 
+            <span class="badge bg-success float-end">Correct</span>
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q10">
+            CROSS JOIN with LIMIT
+          </label>
+          <label class="list-group-item">
+            <input class="form-check-input me-2" type="radio" name="q10">
+            SELF JOIN with GROUP BY
+          </label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+         <!-- Interview Questions Section -->
+        <section id="interview" class="section container">
+            <h2 class="mb-4">MySQL Bonus Interview Questions</h2>
+            
+            <div class="interview-question">
+                <h3>1. Explain the different types of JOINs in MySQL with examples.</h3>
+                <div class="card mt-3">
+                    <div class="card-header bg-light">
+                        <h5>Sample Answer:</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>MySQL supports several JOIN types:</p>
+                        <ul>
+                            <li><strong>INNER JOIN:</strong> Returns only matching rows from both tables.
+                                <div class="code-block">
+                                    <pre>SELECT * FROM employees e INNER JOIN departments d ON e.dept_id = d.dept_id;</pre>
+                                </div>
+                            </li>
+                            <li><strong>LEFT JOIN:</strong> Returns all rows from left table and matching rows from right.
+                                <div class="code-block">
+                                    <pre>SELECT * FROM customers c LEFT JOIN orders o ON c.cust_id = o.cust_id;</pre>
+                                </div>
+                            </li>
+                            <li><strong>RIGHT JOIN:</strong> Returns all rows from right table and matching rows from left.
+                                <div class="code-block">
+                                    <pre>SELECT * FROM orders o RIGHT JOIN products p ON o.prod_id = p.prod_id;</pre>
+                                </div>
+                            </li>
+                            <li><strong>CROSS JOIN:</strong> Returns Cartesian product of both tables.
+                                <div class="code-block">
+                                    <pre>SELECT * FROM sizes CROSS JOIN colors;</pre>
+                                </div>
+                            </li>
+                        </ul>
+                        <p>MySQL doesn't directly support FULL OUTER JOIN but it can be simulated with UNION of LEFT and RIGHT joins.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interview-question">
+                <h3>2. How would you optimize a slow-performing JOIN query?</h3>
+                <div class="card mt-3">
+                    <div class="card-header bg-light">
+                        <h5>Sample Answer:</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>To optimize a slow JOIN query:</p>
+                        <ol>
+                            <li><strong>Use EXPLAIN:</strong> Analyze the execution plan to identify bottlenecks.
+                                <div class="code-block">
+                                    <pre>EXPLAIN SELECT * FROM large_table l JOIN huge_table h ON l.id = h.large_id;</pre>
+                                </div>
+                            </li>
+                            <li><strong>Add proper indexes:</strong> Ensure join columns are indexed.
+                                <div class="code-block">
+                                    <pre>ALTER TABLE huge_table ADD INDEX (large_id);</pre>
+                                </div>
+                            </li>
+                            <li><strong>Limit columns:</strong> Select only needed columns instead of *.</li>
+                            <li><strong>Add WHERE conditions:</strong> Filter early to reduce joined rows.</li>
+                            <li><strong>Consider denormalization:</strong> For frequently joined tables.</li>
+                            <li><strong>Use appropriate join type:</strong> Prefer INNER JOIN over OUTER when possible.</li>
+                            <li><strong>Break complex joins:</strong> Into smaller queries with temporary tables.</li>
+                            <li><strong>Check table sizes:</strong> Join order matters - smaller tables first.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interview-question">
+                <h3>3. What are the differences between stored functions and stored procedures?</h3>
+                <div class="card mt-3">
+                    <div class="card-header bg-light">
+                        <h5>Sample Answer:</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="comparison-table">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Stored Function</th>
+                                        <th>Stored Procedure</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Return value</td>
+                                        <td>Must return a single value</td>
+                                        <td>Can return zero or multiple result sets</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Usage in SQL</td>
+                                        <td>Can be used in SELECT statements</td>
+                                        <td>Called with CALL statement</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Parameters</td>
+                                        <td>Only input parameters</td>
+                                        <td>Input, output, and input/output parameters</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Transaction control</td>
+                                        <td>Cannot commit/rollback transactions</td>
+                                        <td>Can manage transactions</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DML statements</td>
+                                        <td>Generally used for calculations</td>
+                                        <td>Can modify database data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-3">
+                            <p><strong>When to use each:</strong></p>
+                            <ul>
+                                <li>Use functions for calculations you need in SQL expressions</li>
+                                <li>Use procedures for complex operations that modify data or need transaction control</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interview-question">
+                <h3>4. Explain how you would implement a hierarchical data model in MySQL.</h3>
+                <div class="card mt-3">
+                    <div class="card-header bg-light">
+                        <h5>Sample Answer:</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>There are several approaches to model hierarchical data in MySQL:</p>
+                        
+                        <h5>1. Adjacency List (Most Common)</h5>
+                        <div class="code-block">
+                            <pre>CREATE TABLE categories (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    parent_id INT,
+    FOREIGN KEY (parent_id) REFERENCES categories(id)
+);</pre>
+                        </div>
+                        <p>To query the hierarchy (requires recursive queries in MySQL 8.0+):</p>
+                        <div class="code-block">
+                            <pre>WITH RECURSIVE category_path AS (
+    SELECT id, name, parent_id, 1 AS level
+    FROM categories
+    WHERE parent_id IS NULL
+    
+    UNION ALL
+    
+    SELECT c.id, c.name, c.parent_id, cp.level + 1
+    FROM category_path cp
+    JOIN categories c ON cp.id = c.parent_id
+)
+SELECT * FROM category_path ORDER BY level, name;</pre>
+                        </div>
+                        
+                        <h5 class="mt-3">2. Nested Set Model</h5>
+                        <div class="code-block">
+                            <pre>CREATE TABLE nested_categories (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    lft INT NOT NULL,
+    rgt INT NOT NULL
+);</pre>
+                        </div>
+                        <p>More complex to maintain but efficient for read-heavy hierarchies.</p>
+                        
+                        <h5 class="mt-3">3. Path Enumeration</h5>
+                        <div class="code-block">
+                            <pre>CREATE TABLE path_categories (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    path VARCHAR(255)  -- e.g., '1/4/7/' for category 7 under 4 under 1
+);</pre>
+                        </div>
+                        <p>Easy to query with LIKE but denormalized structure.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interview-question">
+                <h3>5. How would you handle a many-to-many relationship in MySQL?</h3>
+                <div class="card mt-3">
+                    <div class="card-header bg-light">
+                        <h5>Sample Answer:</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Many-to-many relationships are implemented using a junction table (also called bridge table or associative entity).</p>
+                        
+                        <div class="code-block">
+                            <pre>-- Students and Courses have a many-to-many relationship
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(100)
+);
+
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    title VARCHAR(100)
+);
+
+-- Junction table
+CREATE TABLE student_courses (
+    student_id INT,
+    course_id INT,
+    enrollment_date DATE,
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+);</pre>
+                        </div>
+                        
+                        <p>Querying the relationship:</p>
+                        <div class="code-block">
+                            <pre>-- Get all courses for a specific student
+SELECT c.title
+FROM courses c
+JOIN student_courses sc ON c.course_id = sc.course_id
+WHERE sc.student_id = 123;
+
+-- Get all students in a specific course
+SELECT s.name
+FROM students s
+JOIN student_courses sc ON s.student_id = sc.student_id
+WHERE sc.course_id = 456;
+
+-- Count students per course
+SELECT c.title, COUNT(sc.student_id) AS student_count
+FROM courses c
+LEFT JOIN student_courses sc ON c.course_id = sc.course_id
+GROUP BY c.course_id;</pre>
+                        </div>
+                        
+                        <div class="best-practice mt-3">
+                            <strong>Best Practice:</strong> The junction table can have its own attributes (like enrollment_date above) and primary key (often a composite of the two foreign keys).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+
+        <!-- Quiz Section -->
+<section id="quiz" class="py-5 container">
+    <h2 class="section-title">MySQL Knowledge Quiz</h2>
+    
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card topic-card">
+                <div class="card-body">
+                    <div id="quizContainer">
+                        <h3 class="text-center mb-4">Test Your MySQL Knowledge</h3>
+                        <div id="quizProgress" class="mb-3">Question 1 of 10</div>
+                        
+                        <div class="quiz-question mb-4" data-question="1">
+                            <h5>1. Which SQL statement is used to add a new column to an existing table?</h5>
+                            <div class="quiz-option" data-correct="true">ALTER TABLE table_name ADD COLUMN column_name datatype;</div>
+                            <div class="quiz-option">MODIFY TABLE table_name ADD column_name datatype;</div>
+                            <div class="quiz-option">UPDATE TABLE table_name ADD column_name datatype;</div>
+                            <div class="quiz-option">INSERT COLUMN column_name INTO table_name;</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="2" style="display: none;">
+                            <h5>2. What is the difference between CHAR and VARCHAR data types?</h5>
+                            <div class="quiz-option">CHAR is for numbers, VARCHAR is for text</div>
+                            <div class="quiz-option" data-correct="true">CHAR is fixed-length, VARCHAR is variable-length</div>
+                            <div class="quiz-option">VARCHAR is faster but uses more space</div>
+                            <div class="quiz-option">There is no difference in MySQL</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="3" style="display: none;">
+                            <h5>3. Which join type returns all rows from the left table and matching rows from the right table?</h5>
+                            <div class="quiz-option">INNER JOIN</div>
+                            <div class="quiz-option" data-correct="true">LEFT JOIN</div>
+                            <div class="quiz-option">RIGHT JOIN</div>
+                            <div class="quiz-option">FULL JOIN</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="4" style="display: none;">
+                            <h5>4. What does the following query do?<br>DELETE FROM employees WHERE salary < (SELECT AVG(salary) FROM employees);</h5>
+                            <div class="quiz-option">Deletes all employees</div>
+                            <div class="quiz-option">Deletes employees with below average salary</div>
+                            <div class="quiz-option" data-correct="true">Deletes employees earning less than the average salary</div>
+                            <div class="quiz-option">Raises salaries below average to the average</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="5" style="display: none;">
+                            <h5>5. Which MySQL storage engine supports transactions and foreign keys?</h5>
+                            <div class="quiz-option">MyISAM</div>
+                            <div class="quiz-option" data-correct="true">InnoDB</div>
+                            <div class="quiz-option">MEMORY</div>
+                            <div class="quiz-option">ARCHIVE</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="6" style="display: none;">
+                            <h5>6. What is the purpose of the EXPLAIN keyword in MySQL?</h5>
+                            <div class="quiz-option">To document SQL queries</div>
+                            <div class="quiz-option">To create a backup of the query</div>
+                            <div class="quiz-option" data-correct="true">To show the execution plan of a query</div>
+                            <div class="quiz-option">To explain errors in a query</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="7" style="display: none;">
+                            <h5>7. Which operator is used to search for a specified pattern in a column?</h5>
+                            <div class="quiz-option">MATCH</div>
+                            <div class="quiz-option">FIND</div>
+                            <div class="quiz-option" data-correct="true">LIKE</div>
+                            <div class="quiz-option">SEARCH</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="8" style="display: none;">
+                            <h5>8. What does ACID stand for in database transactions?</h5>
+                            <div class="quiz-option">Atomicity, Consistency, Integrity, Durability</div>
+                            <div class="quiz-option" data-correct="true">Atomicity, Consistency, Isolation, Durability</div>
+                            <div class="quiz-option">Accuracy, Consistency, Isolation, Durability</div>
+                            <div class="quiz-option">Atomicity, Completeness, Isolation, Durability</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="9" style="display: none;">
+                            <h5>9. Which statement is used to create a new database user in MySQL?</h5>
+                            <div class="quiz-option">ADD USER</div>
+                            <div class="quiz-option">NEW USER</div>
+                            <div class="quiz-option" data-correct="true">CREATE USER</div>
+                            <div class="quiz-option">INSERT USER</div>
+                        </div>
+                        
+                        <div class="quiz-question mb-4" data-question="10" style="display: none;">
+                            <h5>10. What is the correct way to sort results in descending order?</h5>
+                            <div class="quiz-option">ORDER BY column_name ASC</div>
+                            <div class="quiz-option">SORT BY column_name DESC</div>
+                            <div class="quiz-option">ORDER column_name DESC</div>
+                            <div class="quiz-option" data-correct="true">ORDER BY column_name DESC</div>
+                        </div>
+                        
+                        <div id="quizResults" class="text-center mt-4" style="display: none;">
+                            <h4>Your Score: <span id="score">0</span>/10</h4>
+                            <p id="resultMessage"></p>
+                            <button class="btn btn-primary" id="retryQuiz">Try Again</button>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary" id="nextQuestion" style="display: none;">Next Question</button>
+                            <button class="btn btn-success" id="submitQuiz">Submit Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </div>
+
+    <!-- Footer -->
+<footer class="footer mt-5 py-5 bg-dark text-white">
+  <div class="container">
+    <div class="row">
+
+      <!-- About -->
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h5 class="text-warning fw-bold">📘 About This Guide</h5>
+        <p class="small opacity-75">
+          A comprehensive MySQL reference covering essential concepts, interview preparation, 
+          and practical examples for developers and DBAs.
+        </p>
+        <div class="mt-3">
+          <a href="https://github.com/" class="btn btn-sm btn-outline-light me-2"><i class="fab fa-github me-1"></i>GitHub</a>
+          <a href="#" class="btn btn-sm btn-outline-warning"><i class="fas fa-hands-helping me-1"></i>Contribute</a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h5 class="text-warning fw-bold">🔗 Quick Links</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#ddl" class="text-light text-decoration-none d-block"><i class="fas fa-angle-double-right text-warning me-2"></i>DDL Commands</a></li>
+          <li class="mb-2"><a href="#dml" class="text-light text-decoration-none d-block"><i class="fas fa-angle-double-right text-warning me-2"></i>DML Operations</a></li>
+          <li class="mb-2"><a href="#subqueries" class="text-light text-decoration-none d-block"><i class="fas fa-angle-double-right text-warning me-2"></i>Subqueries</a></li>
+          <li class="mb-2"><a href="#joins" class="text-light text-decoration-none d-block"><i class="fas fa-angle-double-right text-warning me-2"></i>Join Types</a></li>
+          <li><a href="#interview" class="text-light text-decoration-none d-block"><i class="fas fa-angle-double-right text-warning me-2"></i>Interview Q&A</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div class="col-md-4">
+        <h5 class="text-warning fw-bold">🧰 Resources</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="https://dev.mysql.com/doc/" target="_blank" class="text-light text-decoration-none d-block"><i class="fas fa-book text-info me-2"></i>MySQL Docs</a></li>
+          <li class="mb-2"><a href="https://stackoverflow.com/questions/tagged/mysql" target="_blank" class="text-light text-decoration-none d-block"><i class="fab fa-stack-overflow text-warning me-2"></i>Stack Overflow</a></li>
+          <li class="mb-2"><a href="https://dba.stackexchange.com/" target="_blank" class="text-light text-decoration-none d-block"><i class="fas fa-database text-primary me-2"></i>DBA StackExchange</a></li>
+          <li><a href="https://www.mysql.com/certification/" target="_blank" class="text-light text-decoration-none d-block"><i class="fas fa-award text-success me-2"></i>MySQL Certification</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+    <!-- Bottom Row -->
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+        <p class="mb-0 small">
+          &copy; 2025 <span class="text-warning fw-semibold">MySQL Guide</span> by  
+          <span class="text-info fw-bold">💻 C. Balamurugan 🚀</span>
+        </p>
+      </div>
+      <div class="col-md-6 text-center">
+        <a href="#" class="text-white mx-2"><i class="fab fa-twitter fa-lg"></i></a>
+        <a href="https://github.com/" class="text-white mx-2"><i class="fab fa-github fa-lg"></i></a>
+        <a href="https://www.linkedin.com/in/balamurugan-webdeveloper/" class="text-white mx-2"><i class="fab fa-linkedin fa-lg"></i></a>
+        <a href="#" class="text-white mx-2"><i class="fab fa-youtube fa-lg"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- !-- Scroll to Top Button -->
+<button id="scrollToTopBtn" class="btn rounded-circle position-fixed bottom-0 end-0 m-4" 
+        style="width: 60px; height: 60px; display: none;
+               background: linear-gradient(135deg, #e71f25 0%, #ed6843 100%);
+               border: none;
+               box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+               cursor: pointer;
+               transition: all 0.3s ease;
+               color: white;
+               font-size: 1.5rem;">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Combined JavaScript functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selection from other options in this question
+                const questionName = this.querySelector('input')?.name || 
+                                    this.closest('.quiz-question').querySelector('input').name;
+                document.querySelectorAll(`input[name="${questionName}"]`).forEach(input => {
+                    input.parentElement.classList.remove('selected-option');
+                });
+                
+                // Highlight selected option
+                this.classList.add('selected-option');
+            });
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Show more questions functionality
+        document.getElementById('showMoreQuestions')?.addEventListener('click', function() {
+            const moreQuestions = document.getElementById('moreQuestions');
+            if (moreQuestions.style.display === 'none') {
+                moreQuestions.style.display = 'block';
+                this.textContent = 'Show Fewer Questions';
+            } else {
+                moreQuestions.style.display = 'none';
+                this.textContent = 'Show More Questions';
+            }
+        });
+
+// Quiz functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        let currentQuestion = 0;
+        const questions = document.querySelectorAll('.quiz-question');
+        const nextBtn = document.getElementById('nextQuestion');
+        const submitBtn = document.getElementById('submitQuiz');
+        const retryBtn = document.getElementById('retryQuiz');
+        const progress = document.getElementById('quizProgress');
+        const quizResults = document.getElementById('quizResults');
+        let userAnswers = Array(questions.length).fill(null);
+        
+        // Initialize quiz
+        if (questions.length > 0) {
+            questions[0].style.display = 'block';
+            for (let i = 1; i < questions.length; i++) {
+                questions[i].style.display = 'none';
+            }
+        }
+        
+        // Option selection handler
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const questionIndex = parseInt(this.closest('.quiz-question').getAttribute('data-question')) - 1;
+                userAnswers[questionIndex] = this.getAttribute('data-correct') === 'true';
+                
+                // Remove selection from other options in this question
+                this.parentNode.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Select this option
+                this.classList.add('selected');
+                
+                // Enable next/submit button
+                if (currentQuestion < questions.length - 1) {
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                } else {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                }
+            });
+        });
+        
+        // Next question handler
+        if (nextBtn) {
+            nextBtn.addEventListener('click', function() {
+                questions[currentQuestion].style.display = 'none';
+                currentQuestion++;
+                questions[currentQuestion].style.display = 'block';
+                progress.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+                
+                if (currentQuestion === questions.length - 1) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                } else {
+                    nextBtn.style.display = 'none';
+                }
+            });
+        }
+        
+        // Submit quiz handler
+        if (submitBtn) {
+            submitBtn.addEventListener('click', function() {
+                calculateScore();
+                quizResults.style.display = 'block';
+                this.style.display = 'none';
+                nextBtn.style.display = 'none';
+            });
+        }
+        
+        // Retry quiz handler
+        if (retryBtn) {
+            retryBtn.addEventListener('click', function() {
+                currentQuestion = 0;
+                userAnswers = Array(questions.length).fill(null);
+                
+                questions.forEach((q, i) => {
+                    q.style.display = i === 0 ? 'block' : 'none';
+                    // Reset selected options
+                    q.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected', 'correct', 'incorrect');
+                    });
+                });
+                
+                quizResults.style.display = 'none';
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-block';
+                progress.textContent = `Question 1 of ${questions.length}`;
+            });
+        }
+        
+        // Calculate score
+        function calculateScore() {
+            let score = 0;
+            
+            userAnswers.forEach((isCorrect, index) => {
+                if (isCorrect === true) {
+                    score++;
+                }
+            });
+            
+            document.getElementById('score').textContent = score;
+            const resultMessage = document.getElementById('resultMessage');
+            
+            // Highlight correct/incorrect answers
+            questions.forEach((question, index) => {
+                const selectedOption = question.querySelector('.quiz-option.selected');
+                const correctOption = question.querySelector('.quiz-option[data-correct="true"]');
+                
+                if (selectedOption) {
+                    if (selectedOption === correctOption) {
+                        selectedOption.classList.add('correct');
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        correctOption.classList.add('correct');
+                    }
+                } else {
+                    correctOption.classList.add('correct');
+                }
+            });
+            
+            // Set result message
+            if (score === questions.length) {
+                resultMessage.textContent = 'Perfect! You have excellent MySQL knowledge.';
+            } else if (score >= questions.length * 0.7) {
+                resultMessage.textContent = 'Good job! You have solid MySQL skills.';
+            } else if (score >= questions.length * 0.4) {
+                resultMessage.textContent = 'Not bad! Consider reviewing some concepts.';
+            } else {
+                resultMessage.textContent = 'Keep practicing! Review the MySQL basics.';
+            }
+        }
+    });
+     // Scroll to top button functionality
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollToTopBtn.style.display = 'block';
+        } else {
+            scrollToTopBtn.style.display = 'none';
+        }
+    });
+    
+    scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    </script>
+</body>
+</html>
